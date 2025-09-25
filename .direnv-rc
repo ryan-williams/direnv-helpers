@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# Exit early if direnv is not available
+which direnv &>/dev/null 2>&1 || return
+
+# Initialize direnv hook
+eval "$(direnv hook bash)"
+
+# Direnv aliases
+alias dea="direnv allow"
+alias der="direnv reload"
+alias des="direnv status"
