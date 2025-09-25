@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#
+# Ensure the current directory's .envrc includes a source_up call
+
+set -euo pipefail
+
+envrc=".envrc"
+
+# Check if .envrc exists
+if [[ ! -f "$envrc" ]]; then
+    echo "Creating $envrc with source_up"
+    echo "source_up" > "$envrc"
+    direnv allow
+    exit 0
+fi
+
+# Check if source_up is already present
+if grep -q "^source_up" "$envrc"; then
+    echo "source_up already present in $envrc"
+    exit 0
+fi
+
+# Add source_up to .envrc
+echo "Adding source_up to $envrc"
+echo -e "\nsource_up" >> "$envrc"
+direnv allow
