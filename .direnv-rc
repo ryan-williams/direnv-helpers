@@ -4,7 +4,7 @@
 which direnv &>/dev/null 2>&1 || return
 
 # Initialize direnv hook
-eval "$(direnv hook bash)"
+eval_cached direnv-hook direnv hook bash
 
 # Direnv aliases
 alias dea="direnv allow"
